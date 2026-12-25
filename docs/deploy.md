@@ -87,9 +87,9 @@ Deletes everything, including the bucket contents. Your raw CSVs are safe in git
 npx aws-cdk@2 destroy --profile grocery-tracker -c budget_email=YOUR_EMAIL
 ```
 
-## Design notes (interview talking points)
+## Design notes
 
-- **Event-driven, not scheduled:** prices arrive when you upload them, so an S3 event trigger fits better than a cron job. EventBridge comes in milestone 4, for the ABS CPI pull, which does run on a schedule.
+- **Event-driven, not scheduled:** prices arrive when you upload them, so an S3 event trigger fits better than a cron job. The planned ABS CPI import will use EventBridge, because it does run on a schedule.
 - **Full rebuild on every upload:** about 60 rows a week means reprocessing everything takes about a second. In return the job is idempotent, so re-uploads, corrections and duplicate events all give the same result.
 - **Partition projection rather than crawlers:** the table definition tells Athena where each month's data lives, so there's no crawler to pay for or run.
 - **One schema definition:** `src/grocery_tracker/schema.py` drives both the Parquet writer and the Glue table, and a test fails if they drift apart.

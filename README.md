@@ -43,10 +43,14 @@ Requires Python 3.12 or later.
 ```bash
 git clone https://github.com/Dauntingbelief/aus-grocery-tracker.git
 cd aus-grocery-tracker
-python3.12 -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate       # macOS or Linux
+.venv\Scripts\activate          # Windows
 pip install -e ".[dev]"
 pytest
 ```
+
+The infrastructure tests also need Node.js and `pip install -e ".[dev,infra]"`. Without them, those tests are skipped.
 
 Record and process a week of prices:
 
