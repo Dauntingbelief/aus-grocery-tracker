@@ -77,3 +77,7 @@ docs/                  guides and decisions
 - [Data sourcing decision](docs/data-sourcing.md)
 - [Weekly price collection guide](docs/collecting-prices.md)
 - [Deploying to AWS](docs/deploy.md)
+
+## Acknowledgement
+
+Built with assistance from [Claude Code](https://claude.com/claude-code).
